@@ -1,0 +1,17 @@
+trigger:
+  - main
+
+resources:
+  repositories:
+    - repository: master-pipeline
+      type: git
+      name: Infrastructure/master-pipeline
+      ref: refs/heads/main
+
+stages:
+  - template: stages/terraform-validation.yml@master-pipeline
+    parameters:
+      appShortName: "infra-components"
+      tfInit: false
+      tfValidate: false
+      tfPlan: false
